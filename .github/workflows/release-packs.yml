@@ -1,0 +1,48 @@
+name: Release packs
+
+# Publishes one GitHub release per resolution (tags <version>-4K, -2K, -1K, -512, -256),
+# each with the zipped resource pack attached. Runs when this file changes on main, or by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version (tags become <version>-<resolution>)
+        default: v1.0
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-packs.yml', '.github/scripts/zip_pack.py']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        res: ['256', '512', '1K', '2K', '4K']
+    env:
+      VERSION: ${{ github.event.inputs.version || 'v1.0' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out only this resolution
+        uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            .github
+            java/${{ matrix.res }}
+      - name: Zip the pack
+        run: python3 .github/scripts/zip_pack.py "java/${{ matrix.res }}" "${{ matrix.res }}" dist "$VERSION"
+      - name: Free disk space for the upload
+        run: rm -rf java
+      - name: Publish the release
+        run: |
+          TAG="$VERSION-${{ matrix.res }}"
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" dist/*.zip \
+            --title "The Photo Realistic Project $VERSION (${{ matrix.res }})" \
+            --notes-file notes.md --target "$GITHUB_SHA" \
+            $([ "${{ matrix.res }}" = "1K" ] && echo --latest || echo --latest=false)
