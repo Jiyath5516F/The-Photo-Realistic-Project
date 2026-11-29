@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "minecraft:block/vibe/crafting_table_v1_north",
+    "down": "minecraft:block/oak_planks",
+    "up": "minecraft:block/vibe/crafting_table_v1_top",
+    "north": "minecraft:block/vibe/crafting_table_v1_north",
+    "east": "minecraft:block/vibe/crafting_table_v1_east",
+    "south": "minecraft:block/vibe/crafting_table_v1_south",
+    "west": "minecraft:block/vibe/crafting_table_v1_west"
+  }
+}

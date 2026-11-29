@@ -1,0 +1,81 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "minecraft:block/crafting_table"
+      },
+      {
+        "model": "minecraft:block/crafting_table",
+        "y": 90
+      },
+      {
+        "model": "minecraft:block/crafting_table",
+        "y": 180
+      },
+      {
+        "model": "minecraft:block/crafting_table",
+        "y": 270
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v2"
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v2",
+        "y": 90
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v2",
+        "y": 180
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v2",
+        "y": 270
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v3"
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v3",
+        "y": 90
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v3",
+        "y": 180
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v3",
+        "y": 270
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v4"
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v4",
+        "y": 90
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v4",
+        "y": 180
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v4",
+        "y": 270
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v5"
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v5",
+        "y": 90
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v5",
+        "y": 180
+      },
+      {
+        "model": "minecraft:block/vibe/crafting_table_v5",
+        "y": 270
+      }
+    ]
+  }
+}
