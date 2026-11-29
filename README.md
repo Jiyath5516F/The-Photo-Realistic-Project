@@ -4,12 +4,13 @@ Photoreal **labPBR 1.3** textures for Minecraft Java Edition, built from real ph
 
 ## Downloads
 
-Each resolution has its own release with a ready-to-use zip:
-**[Releases](https://github.com/Jiyath5516F/The-Photo-Realistic-Project/releases)**: `v1.0-4K`, `v1.0-2K`, `v1.0-1K`, `v1.0-512`, `v1.0-256`.
+**Download page: https://jiyath5516f.github.io/The-Photo-Realistic-Project/**
 
-The 4K pack comes as 3 zips because GitHub limits each release file to 2 GB. Enable all 3 together.
+Pick a resolution (4K, 2K, 1K, 512 or 256) and the page builds one ready-to-use zip from this repository in your browser. Chrome and Edge stream it straight to disk, which handles the 5 GB 4K pack. Other browsers are fine up to 1K.
 
-To get one resolution with Git instead of the whole repo:
+If the page isn't live, download [`docs/index.html`](docs/index.html) and open it in Chrome or Edge. It works the same from your computer.
+
+To get one resolution with Git instead:
 ```
 git clone --filter=blob:none --no-checkout --depth 1 https://github.com/Jiyath5516F/The-Photo-Realistic-Project.git photoreal
 cd photoreal
