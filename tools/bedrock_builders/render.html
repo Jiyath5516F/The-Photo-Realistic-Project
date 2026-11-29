@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const P = new URLSearchParams(location.search);
+const W = 1600, H = 1000;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.72;
+r.outputColorSpace = THREE.SRGBColorSpace; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9cc3e6);
+const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.35;
+const L = new THREE.TextureLoader(); const ani = r.capabilities.getMaxAnisotropy();
+const tex = (f, srgb) => { const t = L.load(f); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = ani; t.magFilter = THREE.LinearFilter; return t; };
+const mat = new THREE.MeshStandardMaterial({ map: tex('pack/textures/blocks/planks_oak.png', true),
+  roughnessMap: tex('rough_rgb.png'), roughness: 1, metalness: 0,
+  bumpMap: tex('pack/textures/blocks/planks_oak_heightmap.png'), bumpScale: 2.0 });
+const box = new THREE.BoxGeometry(1, 1, 1);
+const add = (x, y, z) => { const m = new THREE.Mesh(box, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; scene.add(m); };
+for (let x = -3; x <= 3; x++) for (let z = -3; z <= 2; z++) add(x, -0.5, z);       // floor
+for (let x = -3; x <= 3; x++) for (let y = 0; y < 3; y++) add(x, y + 0.5, -3);       // back wall
+for (let z = -2; z <= 2; z++) for (let y = 0; y < 3; y++) add(-3, y + 0.5, z);       // side wall
+add(0.6, 0.5, -0.6); add(0.6, 1.5, -0.6); add(1.6, 0.5, -0.6);                        // a few loose blocks
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.8); sun.position.set(6, 7, 5);
+sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+scene.add(sun); scene.add(new THREE.HemisphereLight(0xbfd8ff, 0x6b4f33, 0.5));
+const cam = new THREE.PerspectiveCamera(Number(P.get('fov') || 50), W / H, 0.05, 100);
+const view = P.get('v') || 'wide';
+if (view === 'wide') { cam.position.set(4.2, 2.6, 4.6); cam.lookAt(-0.6, 0.6, -1.2); }
+else { cam.position.set(1.9, 1.15, 0.75); cam.lookAt(0.4, 0.8, -1.2); }
+THREE.DefaultLoadingManager.onLoad = () => { r.render(scene, cam); document.title = 'done'; };
+</script></body></html>

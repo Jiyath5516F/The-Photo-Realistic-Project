@@ -1,0 +1,358 @@
+{
+ "_about": "Every photo-scan used (all CC0, polyhaven.com). fetch_sources.py downloads them into tools/sources/ with the file names the generators expect.",
+ "textures": [
+  {
+   "id": "wood_planks",
+   "res": "8k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "oak planks, crafting table, doors, torch handle"
+  },
+  {
+   "id": "wood_planks",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "prefix": "wp_",
+   "use": "Bedrock v3"
+  },
+  {
+   "id": "oak_wood_planks",
+   "res": "2k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement"
+   ],
+   "prefix": "owp_",
+   "use": "Bedrock v2"
+  },
+  {
+   "id": "oak_veneer_01",
+   "res": "2k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement"
+   ],
+   "prefix": "ov_",
+   "use": "Bedrock v2 (veneer build)"
+  },
+  {
+   "id": "oak_veneer_01",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement"
+   ],
+   "use": "stripped oak log, log end grain"
+  },
+  {
+   "id": "brown_leather",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "crafting table leather, torch rag"
+  },
+  {
+   "id": "fabric_leather_02",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "crafting table leather"
+  },
+  {
+   "id": "rust_coarse_01",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement"
+   ],
+   "use": "rust on tools, lantern"
+  },
+  {
+   "id": "forrest_ground_01",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "grass block"
+  },
+  {
+   "id": "forest_ground_06",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "dirt, grass side"
+  },
+  {
+   "id": "rock_01",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "stone, stone bricks, smooth stone, ores"
+  },
+  {
+   "id": "cobblestone_floor_06",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "cobblestone, cobbled deepslate, furnace"
+  },
+  {
+   "id": "bark_brown_02",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "oak log"
+  },
+  {
+   "id": "dense_sand",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "sand"
+  },
+  {
+   "id": "gravel_stones",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "gravel"
+  },
+  {
+   "id": "rock_05",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "granite"
+  },
+  {
+   "id": "rock_surface",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "andesite"
+  },
+  {
+   "id": "marble_rock_01",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "diorite"
+  },
+  {
+   "id": "dark_rock",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "deepslate, deepslate ores"
+  },
+  {
+   "id": "dark_rock_02",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "deepslate top, obsidian, coal block"
+  },
+  {
+   "id": "worn_rock_natural_01",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "sandstone"
+  },
+  {
+   "id": "sandstone_cracks",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "sandstone top/bottom"
+  },
+  {
+   "id": "large_red_bricks",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "bricks"
+  },
+  {
+   "id": "grey_plaster_03",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "clay"
+  },
+  {
+   "id": "snow_02",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "snow"
+  },
+  {
+   "id": "farm_furrows",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "farmland"
+  },
+  {
+   "id": "moss_wood",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "moss on mossy cobblestone"
+  },
+  {
+   "id": "curly_teddy_natural",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "sheep wool"
+  },
+  {
+   "id": "polar_fleece",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "sheep face/legs, undercoat"
+  },
+  {
+   "id": "denim_fabric_03",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "zombie shirt and trousers"
+  },
+  {
+   "id": "rusty_metal_04",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "iron golem"
+  }
+ ],
+ "models": [
+  {
+   "id": "island_tree_01",
+   "res": "4k",
+   "maps": [
+    "leaves_diff",
+    "leaves_alpha",
+    "leaves_rough"
+   ],
+   "save_as": "island_leaves_{map}_4k",
+   "use": "oak leaves (real leaf photos)"
+  }
+ ]
+}

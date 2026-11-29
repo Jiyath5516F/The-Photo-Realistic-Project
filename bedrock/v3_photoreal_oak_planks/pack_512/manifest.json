@@ -1,0 +1,32 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Photoreal Oak Planks 512x",
+    "description": "Photoscanned PBR oak planks (Vibrant Visuals / RTX). Scan: Wood Planks, Poly Haven (CC0)",
+    "uuid": "96365597-e4b5-43de-a26c-50b3fc845fc6",
+    "version": [
+      1,
+      2,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5ae5fc04-daa9-4572-afac-a1242cd89783",
+      "version": [
+        1,
+        2,
+        0
+      ]
+    }
+  ],
+  "capabilities": [
+    "pbr"
+  ]
+}

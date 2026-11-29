@@ -1,0 +1,67 @@
+# The Photo Realistic Project
+
+Photoreal **labPBR 1.3** textures for Minecraft Java Edition, built from real photo-scans, plus the earlier Bedrock packs.
+
+## Folders
+
+| Folder | What it is |
+|---|---|
+| `java/4K`, `java/2K`, `java/1K`, `java/512`, `java/256` | Ready-to-use Java resource packs. Copy one folder into `.minecraft/resourcepacks` |
+| `bedrock/` | Earlier Bedrock packs for oak planks (v1 procedural, v2 photo, v3 photoreal) |
+| `tools/` | Every generator script, the preview renderers, `sources.json` and `fetch_sources.py` |
+| `previews/` | Renders and lit contact sheets |
+
+`tools/mob_preview` renders the mobs from the vanilla box-UV layout, which is a quick way to check textures without starting the game.
+
+Every Java resolution comes from the same 4096 build. Each smaller size is filtered down from the one above.
+
+## Blocks
+
+- **Oak set:** planks (5 random variations), log, log top, stripped log and top, leaves, door, trapdoor
+- **Crafting table:** 5 random variations, each with a top and 4 different sides (knives, shears, leather). Bottom is oak planks
+- **Ground:** grass block (top and side), dirt, sand, gravel, clay, snow, farmland (dry and moist)
+- **Stone:** stone, cobblestone, mossy cobblestone (the same cobblestone with real moss grown into the joints), andesite, diorite, granite, deepslate (and top), cobbled deepslate, sandstone (side, top, bottom), obsidian, stone bricks, smooth stone (and slab side), bricks
+- **Ores:** coal, iron, copper, gold, redstone, lapis, diamond, emerald, each in stone and deepslate versions
+- **Storage:** iron, gold, diamond and coal blocks
+- **Utility:** furnace (front, lit front, side, top)
+- **Mobs:**
+  - Zombie: rotting skin with real leather-scan pores, torn denim shirt and trousers, sunken cloudy eyes
+  - Skeleton: aged ivory bone with sutures, irregular sockets, missing teeth, rib cage
+  - Sheep: real curly fleece wool (with the 1.21.5+ `sheep_wool` and undercoat names), short-haired face, horizontal pupils, hooves
+  - Iron golem: weathered pale iron with riveted seams, rust spots and ivy, plus crack overlays
+
+  These are painted onto the vanilla entity UV layouts. Entity textures are as wide as the pack resolution (zombie 1024×1024 and sheep 1024×512 in the 1K pack)
+- **Light sources:** torch and wall torch, lantern and hanging lantern, with new 3D models and inventory icons rendered from those models
+
+## Material format (labPBR 1.3)
+
+- `_n` texture: RG holds the normal map (DirectX, green points down). B holds material AO. A holds height for parallax (lowest value 1).
+- `_s` texture:
+  - R holds perceptual smoothness.
+  - G holds F0. 10 means 4%, used for wood, soil and leather. Gem values: 44 for diamond (index 2.42). 255 marks a metal, which uses the albedo as its reflectance (steel, gold, copper, brass).
+  - B holds porosity (sand and soil 64, wood 12, stone 6–10, metal 0), or subsurface scattering (65 and up) for leaves, grass blades, snow and horn.
+  - A holds emission: flames, embers, lantern panes, redstone and the lit furnace. 255 means no emission.
+- Heights use real millimetre depths, exaggerated 2×. The full parallax depth (0.25 block) equals 125 mm.
+
+## How it was made
+
+- **Photo-scans:** wood, bark, leather, rust, rock, soil, grass, sand, snow and bricks come from photo-scans.
+- **Built from real pieces:** some layouts are cut from real scans. The oak planks use real boards, with end joints made from real gaps. Stone bricks are cut from the stone scan. The log end grain remaps real oak grain into growth rings.
+- **Generated:** flames, ore crystals, gems, metal plates and tool shapes are generated, using physically based materials.
+- **Biome tint:** grass and leaves are full colour, so their models no longer use biome tint.
+
+## Rebuilding
+
+```
+cd tools
+python3 fetch_sources.py                 # downloads the CC0 scans into tools/sources (several GB)
+# set common.DL to tools/sources, then:
+VN=4096 bash generators/build_hires.sh   # writes hires/4096, then mips 2048..256
+python3 generators/assemble_java.py ...  # builds the java/<res> pack folders
+```
+
+Requirements: Python 3, numpy, scipy and Pillow. The previews also need Node.js, Playwright and three.js.
+
+## Credits
+
+All photo-scans are **CC0** from [Poly Haven](https://polyhaven.com). `tools/sources.json` lists every asset used.

@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "pack_format": 34,
+    "supported_formats": [
+      34,
+      999
+    ],
+    "min_format": 34,
+    "max_format": 999,
+    "description": "The Photo Realistic Project 512 - labPBR"
+  }
+}

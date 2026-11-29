@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+const P = new URLSearchParams(location.search); const mode = P.get('m') || 'scene';
+const icon = mode !== 'scene'; const W = icon ? 1024 : 1800, H = icon ? 1024 : 1100;
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: icon, preserveDrawingBuffer: true });
+r.setSize(W, H); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); if (!icon) scene.background = new THREE.Color(0x05070c);
+const L = new THREE.TextureLoader(); const ani = r.capabilities.getMaxAnisotropy();
+const T = (f, srgb, rep) => { const t = L.load('tex/' + f); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = ani; t.flipY = false;
+  if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; } return t; };
+const mat = (n, cut) => { const orm = T(n + '_orm.png'); return new THREE.MeshStandardMaterial({ map: T(n + '_c.png', true), normalMap: T(n + '_n.png'),
+  normalScale: new THREE.Vector2(1, -1), aoMap: orm, roughnessMap: orm, metalnessMap: orm, roughness: 1, metalness: 1,
+  emissiveMap: T(n + '_e.png', true), emissive: new THREE.Color(1, 1, 1), emissiveIntensity: icon ? 1.2 : 2.2,
+  alphaTest: cut ? 0.5 : 0, transparent: false, side: THREE.DoubleSide }); };
+// ---- minimal Minecraft Java block-model loader (elements, per-face uv, single-axis rotation)
+const CORNERS = { north: (a, b) => [[b[0], b[1], a[2]], [a[0], b[1], a[2]], [a[0], a[1], a[2]], [b[0], a[1], a[2]]],
+  south: (a, b) => [[a[0], b[1], b[2]], [b[0], b[1], b[2]], [b[0], a[1], b[2]], [a[0], a[1], b[2]]],
+  east: (a, b) => [[b[0], b[1], b[2]], [b[0], b[1], a[2]], [b[0], a[1], a[2]], [b[0], a[1], b[2]]],
+  west: (a, b) => [[a[0], b[1], a[2]], [a[0], b[1], b[2]], [a[0], a[1], b[2]], [a[0], a[1], a[2]]],
+  up: (a, b) => [[a[0], b[1], a[2]], [b[0], b[1], a[2]], [b[0], b[1], b[2]], [a[0], b[1], b[2]]],
+  down: (a, b) => [[a[0], a[1], b[2]], [b[0], a[1], b[2]], [b[0], a[1], a[2]], [a[0], a[1], a[2]]] };
+async function model(file, material) {
+  const j = await (await fetch(file)).json(); const pos = [], uv = [], idx = [];
+  for (const e of j.elements) {
+    const rot = e.rotation; let R = null;
+    if (rot) { const th = rot.angle * Math.PI / 180, ax = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }[rot.axis];
+      R = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...ax), th); }
+    for (const [dir, f] of Object.entries(e.faces)) {
+      const c = CORNERS[dir](e.from, e.to); const [u1, v1, u2, v2] = f.uv; const fuv = [[u1, v1], [u2, v1], [u2, v2], [u1, v2]];
+      const base = pos.length / 3;
+      for (let k = 0; k < 4; k++) { const p = new THREE.Vector3(...c[k]);
+        if (R) { p.sub(new THREE.Vector3(...rot.origin)).applyMatrix4(R).add(new THREE.Vector3(...rot.origin)); }
+        pos.push(p.x / 16, p.y / 16, p.z / 16); uv.push(fuv[k][0] / 16, fuv[k][1] / 16); }
+      idx.push(base, base + 3, base + 2, base, base + 2, base + 1); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); g.computeTangents?.();
+  const m = new THREE.Mesh(g, material); m.castShadow = true; m.receiveShadow = true; return m; }
+const torchM = mat('torch', true), lanternM = mat('lantern', true);
+const block = (n, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ map: T(n + '_c.png', true), normalMap: T(n + '_n.png'),
+  normalScale: new THREE.Vector2(1, -1), roughnessMap: T(n + '_orm.png'), aoMap: T(n + '_orm.png'), roughness: 1, metalness: 0 }));
+  b.position.set(x + 0.5, y + 0.5, z + 0.5); b.castShadow = b.receiveShadow = true; scene.add(b); };
+const place = (m, x, y, z, ry = 0) => { const g = new THREE.Group(); m.position.set(-0.5, -0.5, -0.5); g.add(m); g.rotation.y = ry; g.position.set(x + 0.5, y + 0.5, z + 0.5); scene.add(g); return g; };
+const glow = (x, y, z, c, i) => { const l = new THREE.PointLight(c, i, 9, 2); l.position.set(x, y, z); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.002; scene.add(l); };
+(async () => {
+  let cam;
+  if (mode === 'scene') {
+    for (let x = -2; x <= 3; x++) for (let z = -2; z <= 3; z++) block('stone', x, -1, z);
+    for (let y = 0; y <= 3; y++) for (let z = -2; z <= 3; z++) block('cobblestone', -3, y, z);
+    for (let x = -2; x <= 3; x++) for (let y = 0; y <= 3; y++) block('cobblestone', x, y, -3);
+    for (let x = 0; x <= 2; x++) for (let z = -1; z <= 0; z++) block('oak_planks', x, 3, z);
+    place(await model('torch.json', torchM), -1, 0, 1);
+    place(await model('wall_torch.json', torchM), -2, 1, -1);                 // facing east, on the west wall
+    place(await model('lantern.json', lanternM), 1, 0, 1);
+    place(await model('lantern_hanging.json', lanternM), 1, 2, -1, 0.4);
+    glow(-0.5, 1.0, 1.5, 0xffa24a, 3.0); glow(-1.28, 1.85, -0.5, 0xffa24a, 2.6); glow(1.5, 0.35, 1.5, 0xffb060, 2.2); glow(1.5, 2.35, -0.5, 0xffb060, 2.2);
+    scene.add(new THREE.HemisphereLight(0x22304a, 0x080604, 0.35));
+    cam = new THREE.PerspectiveCamera(45, W / H, 0.05, 50); cam.position.set(1.6, 2.1, 4.4); cam.lookAt(0.1, 1.0, 0);
+  } else {
+    const m = await model(mode === 'torch' ? 'torch.json' : 'lantern.json', mode === 'torch' ? torchM : lanternM);
+    const g = place(m, -0.5, -0.5, -0.5);
+    scene.add(new THREE.HemisphereLight(0xdde6ff, 0x3a3026, 1.6)); const d = new THREE.DirectionalLight(0xffffff, 2.0); d.position.set(2, 3, 2.5); scene.add(d);
+    cam = new THREE.OrthographicCamera(-0.62, 0.62, 0.62, -0.62, 0.01, 20);
+    if (mode === 'torch') { cam.position.set(1.8, 0.9, 1.8); cam.lookAt(0, 0.04, 0); g.rotation.z = -0.35; }
+    else { cam.position.set(2.0, 1.4, 2.0); cam.lookAt(0, -0.06, 0); cam.zoom = 1.12; cam.updateProjectionMatrix(); }
+  }
+  THREE.DefaultLoadingManager.onLoad = () => {};
+  await new Promise(res => setTimeout(res, 1500));
+  if (mode === 'scene') {
+    r.toneMappingExposure = 1.0; const comp = new EffectComposer(r); comp.addPass(new RenderPass(scene, cam));
+    comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.55, 0.5, 0.82)); comp.addPass(new OutputPass()); comp.render();
+  } else { r.setClearColor(0x000000, 0); r.render(scene, cam); }
+  document.title = 'done';
+})();
+</script></body></html>

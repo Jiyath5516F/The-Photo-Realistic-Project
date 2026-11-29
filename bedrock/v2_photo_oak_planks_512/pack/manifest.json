@@ -1,0 +1,32 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Realistic Oak Planks",
+    "description": "512x photoscanned PBR oak planks (Vibrant Visuals / RTX). Scan: Oak Wood Planks by Dimitrios Savva, Poly Haven (CC0)",
+    "uuid": "cd045a7a-6af0-4d18-8112-6f70dd4d3d56",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a6276adc-e281-451c-9012-7807dad645a9",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "capabilities": [
+    "pbr"
+  ]
+}

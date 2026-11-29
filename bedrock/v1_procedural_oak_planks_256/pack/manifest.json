@@ -1,0 +1,32 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Realistic Oak Planks",
+    "description": "256x PBR oak planks (Vibrant Visuals / RTX)",
+    "uuid": "f8e1a705-046f-4bf1-9890-c43b8e2cdad4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "061ef488-13e5-4c4f-9542-2ada69b3f830",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "capabilities": [
+    "pbr"
+  ]
+}
