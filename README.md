@@ -37,9 +37,11 @@ Every Java resolution comes from the same 4096 build. Each smaller size is filte
 - **Crafting table:** 5 random variations, each with a top and 4 different sides (knives, shears, leather). Bottom is oak planks
 - **Ground:** grass block (top and side), dirt, sand, gravel, clay, snow, farmland (dry and moist)
 - **Stone:** stone, cobblestone, mossy cobblestone (the same cobblestone with real moss grown into the joints), andesite, diorite, granite, deepslate (and top), cobbled deepslate, sandstone (side, top, bottom), obsidian, stone bricks, smooth stone (and slab side), bricks
-- **Ores:** coal, iron, copper, gold, redstone, lapis, diamond, emerald, each in stone and deepslate versions
-- **Storage:** iron, gold, diamond and coal blocks
-- **Utility:** furnace (front, lit front, side, top)
+- **Ores:** all 8 in stone and deepslate versions, rebuilt as real geology: coal seams with glassy fracture faces, rusty iron nodules with hematite specks, malachite and azurite copper, gold in quartz veins, cinnabar redstone (faint glow), lazurite lapis with calcite and pyrite, octahedral diamond crystals, hexagonal emerald crystals in calcite
+- **Storage:** iron, gold, copper, diamond, emerald, lapis, redstone and coal blocks; raw iron, raw gold and raw copper blocks
+- **Utility:** furnace (front, lit front, side, top), bookshelf, chest (single and double), ladder, glass
+- **More blocks:** hay bale, the spruce set (planks, log, stripped log, leaves), all 16 wool colours
+- **Plants (3D models):** short grass and tall grass made from real photographed blades, carrot crop in 4 growth stages with fuller multi-plane models, carrot item, wildflowers
 - **Mobs:**
   - Zombie: rotting skin with real leather-scan pores, torn denim shirt and trousers, sunken cloudy eyes
   - Skeleton: aged ivory bone with sutures, irregular sockets, missing teeth, rib cage

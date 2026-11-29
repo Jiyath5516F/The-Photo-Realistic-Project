@@ -340,6 +340,39 @@
     "AO"
    ],
    "use": "iron golem"
+  },
+  {
+   "id": "reed_roof_03",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "hay bale"
+  },
+  {
+   "id": "pine_bark",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "spruce log"
+  },
+  {
+   "id": "metal_plate_02",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "iron block (reference)"
   }
  ],
  "models": [

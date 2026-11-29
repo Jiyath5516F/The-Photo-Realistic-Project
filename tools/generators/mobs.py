@@ -8,7 +8,7 @@ import os, sys, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 from common import ld, sst, srgb2lin, lin2srgb
-OUT, MOB = sys.argv[1], sys.argv[2]
+OUT, MOB = (sys.argv[1], sys.argv[2]) if __name__ == '__main__' else ('.', 'zombie')
 UNIT_MM = 62.5
 EXAG = 2.0
 rng = np.random.default_rng({'zombie': 1, 'skeleton': 2, 'sheep': 3, 'golem': 4}[MOB])
@@ -461,4 +461,5 @@ def golem():
             cr.box(*bx, crack)
         cr.save(f'iron_golem/iron_golem_crackiness_{name}', pbr=False)
 
-{'zombie': zombie, 'skeleton': skeleton, 'sheep': sheep, 'golem': golem}[MOB]()
+if __name__ == '__main__':
+    {'zombie': zombie, 'skeleton': skeleton, 'sheep': sheep, 'golem': golem}[MOB]()
