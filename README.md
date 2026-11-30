@@ -8,6 +8,8 @@ Photoreal **labPBR 1.3** textures for Minecraft Java Edition, built from real ph
 
 Pick a resolution (4K, 2K, 1K, 512 or 256) and the page builds one ready-to-use zip from this repository in your browser. Chrome and Edge stream it straight to disk, which handles the 5 GB 4K pack. Other browsers are fine up to 1K.
 
+Each resolution can also be downloaded **in parts** of up to 100 textures each. A part holds those textures with their `_n`/`_s` maps, plus the models and blockstates they need, so every part is a complete pack you can try on its own. Blocks that use each other's textures (for example the crafting table and the oak planks) always stay in the same part. Load several parts at once to combine them.
+
 If the page isn't live, download [`docs/index.html`](docs/index.html) and open it in Chrome or Edge. It works the same from your computer.
 
 To get one resolution with Git instead:
@@ -24,6 +26,7 @@ git checkout main
 |---|---|
 | `java/4K`, `java/2K`, `java/1K`, `java/512`, `java/256` | Ready-to-use Java resource packs. Copy one folder into `.minecraft/resourcepacks` |
 | `bedrock/` | Earlier Bedrock packs for oak planks (v1 procedural, v2 photo, v3 photoreal) |
+| `docs/` | The download page, and `parts.json` (made by `tools/gen_parts.py`) listing each part |
 | `tools/` | Every generator script, the preview renderers, `sources.json` and `fetch_sources.py` |
 | `previews/` | Renders and lit contact sheets |
 
@@ -41,6 +44,10 @@ Every Java resolution comes from the same 4096 build. Each smaller size is filte
 - **Storage:** iron, gold, copper, diamond, emerald, lapis, redstone and coal blocks; raw iron, raw gold and raw copper blocks
 - **Utility:** furnace (front, lit front, side, top), bookshelf, chest (single and double), ladder, glass
 - **More blocks:** hay bale, the spruce set (planks, log, stripped log, leaves), all 16 wool colours
+- **Dark oak, jungle and acacia sets:** planks, log, log top, stripped log and top, leaves (oak-shaped for dark oak, broad drip-tip leaves for jungle, small leaflets for acacia)
+- **Stonework:** polished andesite, diorite and granite; mossy, cracked and chiseled stone bricks (the same bricks as stone bricks); deepslate bricks and tiles (and cracked versions), polished and chiseled deepslate; tuff; terracotta
+- **More ground:** coarse dirt, podzol (top and side), rooted dirt, mud (with wet puddles), packed mud (with straw), mud bricks, red sand, dirt path (top and side), moss block
+- **Sandstones:** cut and chiseled sandstone; red sandstone (side, top, bottom), cut and chiseled red sandstone
 - **Plants (3D models):** short grass and tall grass made from real photographed blades, carrot crop in 4 growth stages with fuller multi-plane models, carrot item, wildflowers
 - **Mobs:**
   - Zombie: rotting skin with real leather-scan pores, torn denim shirt and trousers, sunken cloudy eyes

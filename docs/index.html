@@ -51,6 +51,14 @@ h2 { font: 700 22px/1.2 var(--display); margin: 0 0 4px; }
 .btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 .btn[disabled] { opacity: .55; cursor: not-allowed; }
 .progress { grid-column: 1 / -1; display: grid; gap: 6px; }
+.parts { grid-column: 1 / -1; display: grid; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+.part { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.part .pn { font: 700 14px/1.2 var(--display); }
+.part .pd { min-width: 0; display: grid; gap: 2px; font-size: 13px; }
+.part .pd .ps { font: 12px/1.4 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.btn.sm { padding: 8px 12px; font-size: 13px; background: transparent; color: var(--accent); }
+.btn.sm:hover { background: var(--accent); color: var(--accent-fg); }
+.parts-head { grid-column: 1 / -1; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 .progress[hidden] { display: none; }
 .track { height: 6px; background: var(--bar); border-radius: 3px; overflow: hidden; }
 .fill { height: 100%; width: 0; background: var(--accent); transition: width .2s linear; }
@@ -62,6 +70,7 @@ h2 { font: 700 22px/1.2 var(--display); margin: 0 0 4px; }
 a { color: var(--accent); }
 @media (max-width: 560px) {
   .row { grid-template-columns: 1fr auto; } .res { grid-column: 1 / -1; }
+  .part { grid-template-columns: 1fr auto; } .part .pn { grid-column: 1 / -1; }
   .strip { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
@@ -91,6 +100,7 @@ a { color: var(--accent); }
   <section class="notes">
     <h2>Installing</h2>
     <p>Put the zip in your resource packs folder: <code>%appdata%\.minecraft\resourcepacks</code> on Windows, <code>~/Library/Application Support/minecraft/resourcepacks</code> on macOS, <code>~/.minecraft/resourcepacks</code> on Linux. Enable it in-game and set your shader's PBR format to labPBR (Iris or OptiFine).</p>
+    <p><strong>Parts:</strong> each resolution is also offered in parts of up to 100 textures. Every part is a complete resource pack with its normal and specular maps and the models it needs, so you can try one part at a time, or enable several together. Blocks that belong together, such as the crafting table and its five variations, always stay in the same part.</p>
     <p>The zip is built in your browser from the files in the <a href="https://github.com/Jiyath5516F/The-Photo-Realistic-Project">GitHub repository</a>, so it is always the latest version. In Chrome and Edge it streams straight to disk, which handles the 5 GB 4K pack. Other browsers hold the zip in memory, which is fine up to 1K; use Chrome or Edge for 2K and 4K.</p>
     <p>Textures come from CC0 photo-scans on <a href="https://polyhaven.com">Poly Haven</a>.</p>
   </section>
@@ -199,15 +209,24 @@ for (const r of RESOLUTIONS) {
   const row = document.createElement('div'); row.className = 'row';
   row.innerHTML = `<div class="res">${r.id}</div>
     <div class="meta"><div class="what">${r.what}</div><div class="size" id="size-${r.id}">Checking size…</div></div>
-    <button class="btn" id="btn-${r.id}" disabled>Download zip</button>
+    <button class="btn" id="btn-${r.id}" disabled>Full pack</button>
+    <div class="parts-head" id="ph-${r.id}" hidden>Or one part at a time</div>
+    <ul class="parts" id="parts-${r.id}"></ul>
     <div class="progress" id="prog-${r.id}" hidden><div class="track"><div class="fill" id="fill-${r.id}"></div></div><div class="status" id="status-${r.id}"></div></div>`;
   table.appendChild(row); rows[r.id] = row;
 }
 let busy = false;
-async function download(id) {
+let PARTS = null;
+function partFiles(id, k) {
+  const p = `java/${id}/`, byName = new Map(filesFor(id).map(f => [f.name, f]));
+  const want = ['pack.png', ...PARTS.parts[k].files];
+  return want.map(n => byName.get(n)).filter(Boolean);
+}
+async function download(id, k = null) {
   if (busy) return;
-  const files = filesFor(id); const total = files.reduce((s, f) => s + f.size, 0);
-  const name = `PhotoRealistic_${id}.zip`;
+  const files = k === null ? filesFor(id) : partFiles(id, k); const total = files.reduce((s, f) => s + f.size, 0);
+  const nParts = PARTS ? PARTS.parts.length : 0;
+  const name = k === null ? `PhotoRealistic_${id}.zip` : `PhotoRealistic_${id}_part${k + 1}of${nParts}.zip`;
   const btn = document.getElementById('btn-' + id), prog = document.getElementById('prog-' + id);
   const fill = document.getElementById('fill-' + id), status = document.getElementById('status-' + id);
   let sink;
@@ -218,6 +237,11 @@ async function download(id) {
   prog.hidden = false; status.className = 'status'; let doneBytes = 0;
   try {
     const zip = new ZipWriter(sink); const ahead = 4; const pending = [];
+    if (k !== null) {                                   // each part is its own pack: its own pack.mcmeta naming the part
+      const meta = JSON.parse(new TextDecoder().decode(await fetchBytes(`java/${id}/pack.mcmeta`)));
+      meta.pack.description = `The Photo Realistic Project ${id} - part ${k + 1} of ${nParts}: ${PARTS.parts[k].label}`;
+      await zip.add('pack.mcmeta', new TextEncoder().encode(JSON.stringify(meta, null, 2)));
+    }
     for (let i = 0; i < Math.min(ahead, files.length); i++) pending.push(fetchBytes(files[i].path));
     for (let i = 0; i < files.length; i++) {
       const data = await pending[i];
@@ -237,8 +261,19 @@ async function download(id) {
 (async () => {
   try {
     await loadTree();
+    try { const pr = await fetch('parts.json', { cache: 'no-cache' }); if (pr.ok) PARTS = await pr.json(); } catch (e) { PARTS = null; }
     for (const r of RESOLUTIONS) {
       const files = filesFor(r.id), total = files.reduce((s, f) => s + f.size, 0);
+      if (PARTS && files.length) {
+        const ul = document.getElementById('parts-' + r.id); document.getElementById('ph-' + r.id).hidden = false;
+        PARTS.parts.forEach((p, k) => {
+          const pf = partFiles(r.id, k), sz = pf.reduce((s, f) => s + f.size, 0);
+          const li = document.createElement('li'); li.className = 'part';
+          li.innerHTML = `<div class="pn">${p.name}</div><div class="pd"><div>${p.label}</div><div class="ps">${p.textures} textures · ${fmt(sz)}</div></div>
+            <button class="btn sm" id="btn-${r.id}-p${k}">Download</button>`;
+          ul.appendChild(li); li.querySelector('button').onclick = () => download(r.id, k);
+        });
+      }
       document.getElementById('size-' + r.id).textContent = files.length ? `${fmt(total)} · ${files.length} files` : 'Not published yet';
       const b = document.getElementById('btn-' + r.id); b.disabled = !files.length; b.onclick = () => download(r.id);
     }

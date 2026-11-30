@@ -11,9 +11,9 @@ def gap_patch(rng, H):
     g = np.concatenate([np.asarray(b0[-P:, cx:cx + H], np.float32), np.asarray(b1[:P + 1, cx:cx + H], np.float32)], 0)
     return np.transpose(g, (1, 0, 2))
 
-def planks_tile(v):
-    rng = np.random.default_rng(1000 + v)
-    picks = PICKS[v]; rng.shuffle(picks)
+def planks_tile(v, seed=None):
+    rng = np.random.default_rng(1000 + v if seed is None else seed)
+    picks = list(PICKS[v % len(PICKS)]); rng.shuffle(picks)   # own board order and joints per wood type
     Hs = [board(i).shape[0] for i in picks]; T = sum(Hs)
     rows = []; prev = []
     for r, (bi, H) in enumerate(zip(picks, Hs)):

@@ -89,7 +89,8 @@ def end_grain(seed, bark_scan, tint, bark=True, bark_tint=(1, 1, 1)):
         cr = np.exp(-(da / np.maximum(w, 1e-5)) ** 2) * (w > 0); alb *= (1 - 0.5 * cr)[..., None]; h -= 2.0 * cr
     edge = 0.462
     if bark:
-        B = tile(load(bark_scan), 0, 0, 4096)
+        B0 = load(bark_scan); s_ = min(B0.shape[:2])
+        B = tile(B0, 0, 0, 4096) if B0.shape[0] == B0.shape[1] else tile(B0, 0, 0, s_ - 300, m=280)   # non-square scans: seamless square crop
         bu = (th + np.pi) / (2 * np.pi) * N * 1.5; bv = (rho - edge) * N * 3.0
         Bs = common.sample_wrap(B, bu, bv)
         bm = sst(edge - 0.002, edge + 0.006, rho + 0.004 * wob)
@@ -287,4 +288,5 @@ def chest():
         at.box(0, 19, W_, 10, 14, paint(kind, 'base'))
         at.save(f'chest/{name}')
 
-{'hay': hay, 'spruce': spruce, 'bookshelf': bookshelf, 'wool': wool, 'glass': glass, 'ladder': ladder, 'chest': chest}[GROUP]()
+if __name__ == '__main__':
+    {'hay': hay, 'spruce': spruce, 'bookshelf': bookshelf, 'wool': wool, 'glass': glass, 'ladder': ladder, 'chest': chest}[GROUP]()
