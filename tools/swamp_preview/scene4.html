@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const P = new URLSearchParams(location.search); const shot = P.get('v') || 'swamp'; const W = 1800, H = 1100;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = shot === 'mud' ? 0.9 : 0.95;
+r.outputColorSpace = THREE.SRGBColorSpace; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xb7c9d6); scene.fog = new THREE.Fog(0xb7c9d6, 14, 30);
+const pm = new THREE.PMREMGenerator(r); const sky = new THREE.Scene();
+{ const g = new THREE.SphereGeometry(50, 64, 32); const c = []; const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 50; const top = new THREE.Color(0x6f9fd0), hor = new THREE.Color(0xdfe8ee), gnd = new THREE.Color(0x3b3226);
+    const col = y > 0 ? hor.clone().lerp(top, Math.pow(y, 0.6)) : hor.clone().lerp(gnd, Math.min(1, -y * 6)); c.push(col.r, col.g, col.b); }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); sky.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }))); }
+scene.environment = pm.fromScene(sky, 0.02).texture; scene.environmentIntensity = 0.6;
+const L = new THREE.TextureLoader(); const ani = r.capabilities.getMaxAnisotropy(); let pending = 0;
+const T = (f, srgb) => { pending++; const t = L.load('tex/' + f, () => pending--); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = ani; return t; };
+const cache = {};
+const mat = (n, cut = false) => cache[n + cut] || (cache[n + cut] = (() => { const orm = T(n + '_orm.png'); return new THREE.MeshStandardMaterial({ map: T(n + '_c.png', true), normalMap: T(n + '_n.png'),
+  normalScale: new THREE.Vector2(1, -1), aoMap: orm, roughnessMap: orm, metalnessMap: orm, roughness: 1, metalness: 1,
+  alphaTest: cut ? 0.5 : 0, transparent: false, side: cut ? THREE.DoubleSide : THREE.FrontSide }); })());
+const box = new THREE.BoxGeometry(1, 1, 1);
+const cube = (mats, x, y, z) => { const o = new THREE.Mesh(box, mats); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; scene.add(o); return o; };
+const six = (side, top, bot = top) => [side, side, top, bot, side, side];
+const plane = (m, w, h) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.castShadow = o.receiveShadow = true; return o; };
+const cross = (name, x, y, z, s = 1) => { for (const a of [Math.PI / 4, -Math.PI / 4]) { const o = plane(mat(name, true), 1.414 * s, s); o.position.set(x, y - 0.5 + s / 2, z); o.rotation.y = a; scene.add(o); } };
+const roots = (x, y, z) => { const S = mat('mangrove_roots_side', true), Tp = mat('mangrove_roots_top', true);
+  for (const [px, pz, ry] of [[0, 0, 0], [0, 0, Math.PI / 2], [0, 0.499, 0], [0, -0.499, 0], [0.499, 0, Math.PI / 2], [-0.499, 0, Math.PI / 2]]) { const o = plane(S, 1, 1); o.position.set(x + px, y, z + pz); o.rotation.y = ry; scene.add(o); }
+  for (const py of [0.499, -0.499]) { const o = plane(Tp, 1, 1); o.rotation.x = -Math.PI / 2; o.position.set(x, y + py, z); scene.add(o); } };
+const flat = (name, x, y, z, rot = 0) => { const o = plane(mat(name, true), 1, 1); o.rotation.x = -Math.PI / 2; o.rotation.z = rot; o.position.set(x, y, z); scene.add(o); };
+const mud = mat('mud'), mudSide = mat('mud');
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const sun = new THREE.DirectionalLight(0xfff1dc, 3.2); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.camera.left = -9; sun.shadow.camera.right = 9; sun.shadow.camera.top = 9; sun.shadow.camera.bottom = -9; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+scene.add(sun); scene.add(new THREE.HemisphereLight(0xc4d7e6, 0x3a3020, 0.55));
+const cam = new THREE.PerspectiveCamera(shot === 'mud' ? 42 : 46, W / H, 0.05, 100);
+if (shot === 'mud') {                                   // close-up: low sun behind the patch so the wet mud and puddles catch the light
+  for (let x = -3; x <= 3; x++) for (let z = -4; z <= 2; z++) cube(six(mudSide, mud), x, -0.5, z);
+  sun.position.set(-2.5, 2.2, -9); sun.target.position.set(0, 0, -1); scene.add(sun.target);
+  cam.position.set(0.3, 1.35, 2.6); cam.lookAt(0, 0, -1.2);
+} else {
+  const pond = (x, z) => x <= 0 && z >= -1 && !(x === 0 && z === -1) && !(x === -5 && z === -1);
+  for (let x = -5; x <= 5; x++) for (let z = -5; z <= 3; z++) {
+    if (pond(x, z)) cube(six(mudSide, mud), x, -1.5, z); else cube(six(mudSide, mud), x, -0.5, z);
+  }
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(6, 5), new THREE.MeshPhysicalMaterial({ color: 0x1e2416, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.88, envMapIntensity: 1.0 }));
+  water.rotation.x = -Math.PI / 2; water.position.set(-2.5, -0.12, 1); water.receiveShadow = true; scene.add(water);
+  for (const [x, z] of [[-1, -1], [-2, -1], [-3, -1], [-4, -1]]) cube(six(mat('mangrove_planks'), mat('mangrove_planks')), x, -0.5, z - 1);   // boardwalk
+  cube(six(mat('stripped_mangrove_log'), mat('stripped_mangrove_log_top')), -4, 0.5, -2);
+  const M = six(mat('muddy_mangrove_roots_side'), mat('muddy_mangrove_roots_top'));
+  for (const [x, z] of [[2, -2], [3, -2], [2, -3], [1, -2], [3, -3]]) cube(M, x, -0.5, z);
+  for (const [x, y, z] of [[2, 0.5, -2], [1, 0.5, -2], [3, 0.5, -2], [2, 0.5, -1], [2, 0.5, -3], [1, 1.5, -2], [3, 1.5, -2], [2, 1.5, -1]]) roots(x, y, z);
+  const LOG = six(mat('mangrove_log'), mat('mangrove_log_top'));
+  for (const y of [1.5, 2.5, 3.5, 4.5]) cube(LOG, 2, y, -2);
+  const LV = mat('mangrove_leaves', true);
+  for (let x = 0; x <= 4; x++) for (let z = -4; z <= 0; z++) for (const y of [5.5, 6.5]) { const d = Math.abs(x - 2) + Math.abs(z + 2); if (d <= (y > 6 ? 2 : 3) && !(x === 2 && z === -2 && y === 5.5 && false)) cube(LV, x, y, z); }
+  for (const y of [2.5, 3.5]) { const v = plane(mat('vine', true), 1, 1); v.position.set(2, y, -2 + 0.5 + 0.05); scene.add(v); }
+  [[-4, 0, 0.3], [-3, 2, 1.9], [-1, 1, 3.6], [-2, 0, 5.1], [-4, 2, 2.4], [-1, 3, 0.9]].forEach(([x, z, a]) => flat('lily_pad', x, -0.11, z, a));
+  flat('frogspawn', -2, -0.105, 2, 0.4);
+  for (const y of [0.5, 1.5, 2.5]) cross('sugar_cane', 1, y, 1);
+  for (const y of [0.5, 1.5]) cross('sugar_cane', 1, y, 2);
+  cross('blue_orchid', 4, 0.5, 1); cross('blue_orchid', 3, 0.5, 2); cross('blue_orchid', 5, 0.5, 0);
+  cross('red_mushroom', 0, 0.5, -3); cross('brown_mushroom', 4, 0.5, -3); cross('brown_mushroom', -1, 0.5, -4);
+  sun.position.set(-10, 7.5, -4); sun.target.position.set(0, 0, 0); scene.add(sun.target);
+  cam.position.set(0.8, 6.6, 12.6); cam.lookAt(0.6, 2.1, -1.2);
+}
+const wait = () => { if (pending > 0) return setTimeout(wait, 200); r.render(scene, cam); requestAnimationFrame(() => { r.render(scene, cam); document.title = 'done'; }); };
+setTimeout(wait, 500);
+</script></body></html>

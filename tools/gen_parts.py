@@ -44,11 +44,16 @@ for f in files:
         for v in vs:
             mf = model_file(v['model'])
             if mf: union(f, mf)
+for f in files:                         # 1.21.4+ item definitions: keep them with the block or item texture of the same name
+    if f.startswith('assets/minecraft/items/') and f.endswith('.json'):
+        find(f); nm = f.rsplit('/', 1)[1][:-5]
+        for t in (f'assets/minecraft/textures/block/{nm}', f'assets/minecraft/textures/item/{nm}'):
+            if t in units: union(f, t)
 comps = {}
 for node in list(parent): comps.setdefault(find(node), []).append(node)
 
-CATS = [('Wood, crafting & storage', ('planks', '_log', 'leaves', 'crafting_table', 'bookshelf', 'ladder', 'door', 'trapdoor', 'entity/chest', 'hay_block')),
-        ('Ground & plants', ('grass', 'dirt', 'podzol', 'mud', 'sand', 'gravel', 'clay', 'snow', 'farmland', 'moss_block', 'carrot', 'wildflowers')),
+CATS = [('Wood, crafting & storage', ('planks', '_log', 'leaves', 'crafting_table', 'bookshelf', 'ladder', 'door', 'trapdoor', 'entity/chest', 'hay_block', 'mangrove')),
+        ('Ground & plants', ('grass', 'dirt', 'podzol', 'mud', 'sand', 'gravel', 'clay', 'snow', 'farmland', 'moss_block', 'carrot', 'wildflowers', 'lily_pad', 'vine', 'orchid', 'sugar_cane', 'mushroom', 'frogspawn')),
         ('Ores & metals', ('_ore', 'raw_', 'iron_block', 'gold_block', 'copper_block', 'diamond_block', 'emerald_block', 'lapis_block', 'redstone_block', 'coal_block')),
         ('Stone & building', ('stone', 'cobble', 'andesite', 'diorite', 'granite', 'deepslate', 'brick', 'obsidian', 'tuff', 'terracotta', 'glass', 'wool', 'clay')),
         ('Lights, furnace & mobs', ('torch', 'lantern', 'furnace', 'entity/'))]

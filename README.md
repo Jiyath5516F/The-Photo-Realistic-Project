@@ -30,7 +30,7 @@ git checkout main
 | `tools/` | Every generator script, the preview renderers, `sources.json` and `fetch_sources.py` |
 | `previews/` | Renders and lit contact sheets |
 
-`tools/mob_preview` renders the mobs from the vanilla box-UV layout, which is a quick way to check textures without starting the game.
+`tools/swamp_preview` renders the mangrove swamp scene and the wet-mud close-up with three.js. `tools/mob_preview` renders the mobs from the vanilla box-UV layout, which is a quick way to check textures without starting the game.
 
 Every Java resolution comes from the same 4096 build. Each smaller size is filtered down from the one above.
 
@@ -48,6 +48,8 @@ Every Java resolution comes from the same 4096 build. Each smaller size is filte
 - **Stonework:** polished andesite, diorite and granite; mossy, cracked and chiseled stone bricks (the same bricks as stone bricks); deepslate bricks and tiles (and cracked versions), polished and chiseled deepslate; tuff; terracotta
 - **More ground:** coarse dirt, podzol (top and side), rooted dirt, mud (with wet puddles), packed mud (with straw), mud bricks, red sand, dirt path (top and side), moss block
 - **Sandstones:** cut and chiseled sandstone; red sandstone (side, top, bottom), cut and chiseled red sandstone
+- **Mangrove set:** planks, log, log top, stripped log and top, leaves, roots (side and top, cut-out), muddy roots (side and top), door, trapdoor, propagule (planted and hanging, painted to the vanilla model layouts) and the propagule item
+- **Swamp:** wet mud (rebuilt: glossy wet soil with real water standing in the hollows, water F0 and near-mirror smoothness), lily pad (with water beads), vine, blue orchid, sugar cane (block and item), red and brown mushrooms, frogspawn. Lily pad, vine and sugar cane are full colour with untinted models
 - **Plants (3D models):** short grass and tall grass made from real photographed blades, carrot crop in 4 growth stages with fuller multi-plane models, carrot item, wildflowers
 - **Mobs:**
   - Zombie: rotting skin with real leather-scan pores, torn denim shirt and trousers, sunken cloudy eyes

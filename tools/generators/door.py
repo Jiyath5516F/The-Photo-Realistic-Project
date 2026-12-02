@@ -1,3 +1,4 @@
+"""Doors and trapdoors from real boards with forged iron. Usage: python3 door.py OUT door_bottom|door_top|trapdoor [wood]"""
 import sys, numpy as np
 from table import *
 import scanlib
@@ -18,7 +19,9 @@ def to_1k(cv, hole):
     m['sss'] = np.zeros_like(a); m['alpha'] = a; m['emis'] = None
     return m
 
-rng = np.random.default_rng({'door_bottom': 11, 'door_top': 12, 'trapdoor': 13}[which])
+WOOD = sys.argv[3] if len(sys.argv) > 3 else 'oak'
+TINT = {'oak': None, 'mangrove': (0.42, 0.22, 0.17)}[WOOD]
+rng = np.random.default_rng({'door_bottom': 11, 'door_top': 12, 'trapdoor': 13}[which] + (0 if WOOD == 'oak' else 100))
 cv = Canvas(); cv.a[..., CH['h']] = -30.0
 hole = np.zeros((cv.n, cv.n), bool)
 yv, xv = (np.mgrid[0:cv.n, 0:cv.n] + 0.5) * MM
@@ -52,5 +55,8 @@ else:                                                                           
         hole |= (xv > a) & (xv < c) & (yv > b) & (yv < d)
     cv.a[hole, CH['h']] = -30.0
 m = to_1k(cv, hole)
-name = {'door_bottom': 'oak_door_bottom', 'door_top': 'oak_door_top', 'trapdoor': 'oak_trapdoor'}[which]
+if TINT is not None:                                   # recolour the wood only; iron keeps its own colour (f0 255 = metal)
+    wood = m['f0'] < 230; lin = srgb2lin(m['alb']); mu = lin[wood].mean(0); t = srgb2lin(np.asarray(TINT, np.float32))
+    m['alb'] = np.where(wood[..., None], lin2srgb(np.clip(lin * (t / np.maximum(mu, 1e-4)), 0, 1)), m['alb'])
+name = {'door_bottom': f'{WOOD}_door_bottom', 'door_top': f'{WOOD}_door_top', 'trapdoor': f'{WOOD}_trapdoor'}[which]
 scanlib.save(m, OUT, name); print(name, flush=True)

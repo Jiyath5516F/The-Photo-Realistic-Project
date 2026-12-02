@@ -373,6 +373,149 @@
     "AO"
    ],
    "use": "iron block (reference)"
+  },
+  {
+   "id": "stony_dirt_path",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "coarse dirt"
+  },
+  {
+   "id": "forrest_ground_03",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "podzol"
+  },
+  {
+   "id": "roots",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "rooted dirt"
+  },
+  {
+   "id": "brown_mud_03",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "mud (wet), muddy mangrove roots"
+  },
+  {
+   "id": "dry_mud_field_001",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "packed mud, mud bricks"
+  },
+  {
+   "id": "red_sand",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "red sand"
+  },
+  {
+   "id": "park_sand",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "dirt path"
+  },
+  {
+   "id": "clay_plaster",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "terracotta"
+  },
+  {
+   "id": "jolcham_oak_bark_01",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "dark oak log"
+  },
+  {
+   "id": "japanese_hackberry_bark",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "jungle log"
+  },
+  {
+   "id": "eucalyptus_bark",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "acacia log"
+  },
+  {
+   "id": "bark_willow_02",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "mangrove log"
+  },
+  {
+   "id": "bark_platanus",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "mangrove roots, vine stems, propagule cap"
   }
  ],
  "models": [
@@ -386,6 +529,28 @@
    ],
    "save_as": "island_leaves_{map}_4k",
    "use": "oak leaves (real leaf photos)"
+  },
+  {
+   "id": "periwinkle_plant",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "opacity",
+    "Rough"
+   ],
+   "save_as": "periwinkle_{map}_4k",
+   "use": "mangrove, vine and orchid leaves, orchid flowers"
+  },
+  {
+   "id": "calathea_orbifolia_01",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Alpha",
+    "Rough"
+   ],
+   "save_as": "calathea_{map}_4k",
+   "use": "lily pad leaf surface, propagule and sugar cane stalks"
   }
  ]
 }
