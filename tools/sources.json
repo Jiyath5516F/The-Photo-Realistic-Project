@@ -516,6 +516,61 @@
     "AO"
    ],
    "use": "mangrove roots, vine stems, propagule cap"
+  },
+  {
+   "id": "marble_01",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "quartz block"
+  },
+  {
+   "id": "mud_cracked_dry_03",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "magma crack network"
+  },
+  {
+   "id": "coral_ground_02",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "shroomlight"
+  },
+  {
+   "id": "coral_fort_wall_01",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "end stone"
+  },
+  {
+   "id": "coral_fort_wall_02",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "bone block top"
   }
  ],
  "models": [
@@ -552,5 +607,6 @@
    "save_as": "calathea_{map}_4k",
    "use": "lily pad leaf surface, propagule and sugar cane stalks"
   }
- ]
+ ],
+ "_note_batch5": "batch5.py also reads copper_block and obsidian from java/4K (put them in sources/repo4k/)."
 }

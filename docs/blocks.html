@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Block List · The Photo Realistic Project</title>
+<meta name="description" content="Every block in the latest Minecraft Java Edition, marked Done when its photoreal texture is finished, or Cooking when it is still to come.">
+<meta name="theme-color" content="#efebe3">
+<meta property="og:title" content="Block List · The Photo Realistic Project">
+<meta property="og:image" content="https://jiyath5516f.github.io/The-Photo-Realistic-Project/img/og.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <a class="title" href="./">The Photo <em>Realistic</em> Project</a>
+  <nav aria-label="Site"><a href="./#download">Download</a><a href="builder.html">Pack builder</a><a href="blocks.html" aria-current="page">Blocks</a><a href="https://github.com/Jiyath5516F/The-Photo-Realistic-Project">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+  <div style="padding:52px 0 28px">
+    <div class="kicker" id="ver">Minecraft Java Edition</div>
+    <h1 style="font-size:clamp(40px,6vw,76px);margin-top:12px">Every block, <em>and where it stands.</em></h1>
+    <p class="lead" style="margin-top:18px"><b style="color:var(--done);font-weight:500">Done</b> means every texture the block uses is finished and in the pack. <b style="color:var(--cook);font-weight:500">Cooking</b> means it is still to come. Stairs, slabs, walls and similar blocks are done as soon as the block they are made from is.</p>
+    <div class="tally">
+      <div><b id="t-done">–</b><span>Done</span></div>
+      <div><b id="t-cook">–</b><span>Cooking</span></div>
+      <div><b id="t-pct">–</b><span>Complete</span></div>
+      <div class="meter" aria-hidden="true"><i id="meter" style="width:0"></i></div>
+    </div>
+  </div>
+  <div class="filters" role="search">
+    <input type="search" id="q" placeholder="Search blocks" aria-label="Search blocks">
+    <div class="seg" role="group" aria-label="Status">
+      <button aria-pressed="true" data-s="all">All</button><button aria-pressed="false" data-s="done">Done</button><button aria-pressed="false" data-s="cook">Cooking</button>
+    </div>
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="list" style="padding-bottom:72px"><p class="empty" style="padding:40px 0">Loading the block list…</p></div>
+</main>
+<footer><div class="wrap">
+  <div><div class="t">The Photo Realistic Project</div>Block names from the latest Minecraft release. Not affiliated with Mojang or Microsoft.</div>
+  <div><a href="builder.html">Pack builder</a><br><a href="./#download">Downloads</a></div>
+  <div><a href="https://github.com/Jiyath5516F/The-Photo-Realistic-Project">Source on GitHub</a></div>
+</div></footer>
+<script>
+let C, status = 'all';
+const ORDER = ['Wood', 'Stone', 'Ground and plants', 'Ores and minerals', 'Copper', 'Nether', 'End', 'Ocean', 'Redstone', 'Colour blocks', 'Other', 'Mobs and items'];
+const thumbOf = b => { const t = b.tex.find(x => x.split('/').pop().startsWith(b.id)) || b.tex.find(x => !x.includes('planks')) || b.tex[0]; return 'thumbs/' + t.replace(/\//g, '__') + '.jpg'; };
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function render() {
+  const q = document.getElementById('q').value.trim().toLowerCase(), cat = document.getElementById('cat').value;
+  const list = C.blocks.filter(b => (status === 'all' || (status === 'done') === b.done) && (!cat || b.cat === cat) && (!q || b.name.toLowerCase().includes(q) || b.id.includes(q.replace(/ /g, '_'))));
+  const by = new Map(); for (const b of list) { if (!by.has(b.cat)) by.set(b.cat, []); by.get(b.cat).push(b); }
+  const cats = [...by.keys()].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  document.getElementById('list').innerHTML = cats.length ? cats.map(c => {
+    const bs = by.get(c), d = bs.filter(b => b.done).length;
+    return `<section class="cat"><h3>${c} <span>${d} done · ${bs.length - d} cooking</span></h3><div class="grid">` + bs.map(b =>
+      `<div class="blk ${b.done ? 'done' : 'cook'}" id="${b.id}">${b.done ? `<img src="${thumbOf(b)}" alt="" loading="lazy" width="40" height="40">` : '<span class="ph"></span>'}
+       <div class="nm">${esc(b.name)}<span class="st">${b.done ? 'Done' : b.have ? `Cooking · ${b.have} of ${b.tex.length}` : 'Cooking'}</span></div></div>`).join('') + '</div></section>';
+  }).join('') : '<p class="empty" style="padding:40px 0">No blocks match.</p>';
+  document.getElementById('count').textContent = `${list.length} shown`;
+}
+(async () => {
+  C = await (await fetch('catalog.json', { cache: 'no-cache' })).json();
+  C.blocks.sort((a, b) => a.name.localeCompare(b.name));
+  const t = C.totals; document.getElementById('ver').textContent = `Minecraft Java Edition ${C.version} · ${t.blocks} blocks`;
+  document.getElementById('t-done').textContent = t.done; document.getElementById('t-cook').textContent = t.blocks - t.done;
+  document.getElementById('t-pct').textContent = Math.round(100 * t.done / t.blocks) + '%'; document.getElementById('meter').style.width = (100 * t.done / t.blocks).toFixed(1) + '%';
+  const cats = [...new Set(C.blocks.map(b => b.cat))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)); document.getElementById('cat').insertAdjacentHTML('beforeend', cats.map(c => `<option>${c}</option>`).join(''));
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { status = b.dataset.s; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+  document.getElementById('q').oninput = render; document.getElementById('cat').onchange = render;
+  render(); document.body.dataset.ready = '1';
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView({ block: 'center' }); el.style.outline = '2px solid var(--accent)'; } }
+})();
+</script>
+</body>
+</html>

@@ -10,6 +10,10 @@ Pick a resolution (4K, 2K, 1K, 512 or 256) and the page builds one ready-to-use 
 
 Each resolution can also be downloaded **in parts** of up to 100 textures each. A part holds those textures with their `_n`/`_s` maps, plus the models and blockstates they need, so every part is a complete pack you can try on its own. Blocks that use each other's textures (for example the crafting table and the oak planks) always stay in the same part. Load several parts at once to combine them.
 
+The site also has:
+- **[Pack builder](https://jiyath5516f.github.io/The-Photo-Realistic-Project/builder.html):** pick any finished blocks, choose a resolution for the pack and, if you like, a different one for single blocks, then download one zip with only those textures, their material maps and the models they need.
+- **[Block list](https://jiyath5516f.github.io/The-Photo-Realistic-Project/blocks.html):** every block in the latest Minecraft, marked **Done** when all its textures are in the pack or **Cooking** when they are still to come. `tools/gen_catalog.py` builds it (and the builder's data) from the vanilla block models and this repository.
+
 If the page isn't live, download [`docs/index.html`](docs/index.html) and open it in Chrome or Edge. It works the same from your computer.
 
 To get one resolution with Git instead:
@@ -50,6 +54,10 @@ Every Java resolution comes from the same 4096 build. Each smaller size is filte
 - **Sandstones:** cut and chiseled sandstone; red sandstone (side, top, bottom), cut and chiseled red sandstone
 - **Mangrove set:** planks, log, log top, stripped log and top, leaves, roots (side and top, cut-out), muddy roots (side and top), door, trapdoor, propagule (planted and hanging, painted to the vanilla model layouts) and the propagule item
 - **Swamp:** wet mud (rebuilt: glossy wet soil with real water standing in the hollows, water F0 and near-mirror smoothness), lily pad (with water beads), vine, blue orchid, sugar cane (block and item), red and brown mushrooms, frogspawn. Lily pad, vine and sugar cane are full colour with untinted models
+- **Copper:** exposed, weathered and oxidized copper with real verdigris growing from the hollows, and cut copper in all four stages
+- **Nether:** netherrack, nether bricks, magma (glowing cracks), glowstone, quartz block, soul sand, basalt, crying obsidian (glowing tears), shroomlight
+- **Ice and crystals:** ice (translucent), packed ice, blue ice, amethyst block, budding amethyst
+- **More:** pumpkin, carved pumpkin, jack o'lantern (glowing face), bone block, sponge and wet sponge, end stone, TNT, redstone lamp (off and on)
 - **Plants (3D models):** short grass and tall grass made from real photographed blades, carrot crop in 4 growth stages with fuller multi-plane models, carrot item, wildflowers
 - **Mobs:**
   - Zombie: rotting skin with real leather-scan pores, torn denim shirt and trousers, sunken cloudy eyes

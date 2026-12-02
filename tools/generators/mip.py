@@ -3,6 +3,7 @@ import os, sys, glob, numpy as np
 from PIL import Image
 from concurrent.futures import ProcessPoolExecutor
 ROOT = sys.argv[1]
+TRANSLUCENT = {'ice'}
 def s2l(x): return np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
 def l2s(x): x = np.clip(x, 0, 1); return np.where(x <= 0.0031308, 12.92 * x, 1.055 * x ** (1 / 2.4) - 0.055)
 b = lambda x: (x[0::2, 0::2] + x[1::2, 0::2] + x[0::2, 1::2] + x[1::2, 1::2]) * 0.25
@@ -32,7 +33,9 @@ def _one(base4k):
         p = os.path.join(ROOT, str(res), rel); os.makedirs(os.path.dirname(p), exist_ok=True)
         u8 = lambda x: np.clip(np.round(x), 0, 255).astype(np.uint8)
         col = u8(l2s(rgb) * 255)
-        if hasA:
+        if hasA and os.path.basename(base4k) in TRANSLUCENT:          # smooth alpha (ice), not a cut-out
+            Image.fromarray(np.dstack([col, np.clip(u8(a * 255), 1, 255)]), 'RGBA').save(p + '.png')
+        elif hasA:
             A_ = np.where(a >= 0.5, 255, 0).astype(np.uint8); col = np.where(A_[..., None] == 0, 0, col)
             Image.fromarray(np.dstack([col, A_]), 'RGBA').save(p + '.png')
         else: Image.fromarray(col, 'RGB').save(p + '.png')

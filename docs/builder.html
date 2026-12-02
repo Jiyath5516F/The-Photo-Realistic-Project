@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pack Builder · The Photo Realistic Project</title>
+<meta name="description" content="Choose the blocks you want and the resolution for each, and download them as one ready-to-use resource pack.">
+<meta name="theme-color" content="#efebe3">
+<meta property="og:title" content="Pack Builder · The Photo Realistic Project">
+<meta property="og:image" content="https://jiyath5516f.github.io/The-Photo-Realistic-Project/img/og.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <a class="title" href="./">The Photo <em>Realistic</em> Project</a>
+  <nav aria-label="Site"><a href="./#download">Download</a><a href="builder.html" aria-current="page">Pack builder</a><a href="blocks.html">Blocks</a><a href="https://github.com/Jiyath5516F/The-Photo-Realistic-Project">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+  <div style="padding:52px 0 28px">
+    <div class="kicker">Pack builder</div>
+    <h1 style="font-size:clamp(40px,6vw,76px);margin-top:12px">Your blocks, <em>your resolution.</em></h1>
+    <p class="lead" style="margin-top:18px">Tick the blocks you want, choose a resolution for the pack, and change it for any single block if you like: 4K for the floor you look at up close, 512 for everything else. You get one zip with only those textures, their material maps and the models they need.</p>
+  </div>
+  <div class="filters" role="search">
+    <input type="search" id="q" placeholder="Search finished blocks" aria-label="Search finished blocks">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <button class="btn small line" id="all">Select all shown</button>
+    <button class="btn small line" id="none">Clear</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="builder">
+    <div id="picks" class="pick-list" style="padding-top:8px"><p class="empty">Loading the blocks…</p></div>
+    <aside class="tray" aria-label="Your pack" id="tray">
+      <h3>Your pack</h3>
+      <div><label class="lab">Resolution for the pack</label>
+        <div class="seg" role="group" aria-label="Resolution" id="res"></div></div>
+      <div><label class="lab" for="pname">Pack name</label><input type="text" id="pname" value="My Photo Realistic pack" maxlength="60"></div>
+      <div><label class="lab">Selected blocks <span id="selcount"></span></label><ul class="sel" id="sel"></ul></div>
+      <div class="sum" id="sum"></div>
+      <button class="btn" id="build" disabled>Build and download <span class="arr">↓</span></button>
+      <div class="prog" id="pg" hidden><div class="bar"><i id="pb"></i></div><div class="status" id="st" role="status"></div></div>
+      <p class="muted" style="font-size:13px">Chrome and Edge save straight to disk; other browsers build the zip in memory, so keep large 4K selections to Chrome or Edge.</p>
+    </aside>
+  </div>
+</main>
+<a class="mbar" href="#tray" id="mbar" hidden><span id="mbar-t"></span><span>Review and build ↓</span></a>
+<footer><div class="wrap">
+  <div><div class="t">The Photo Realistic Project</div>Photo-scans are CC0 from <a href="https://polyhaven.com">Poly Haven</a>. Not affiliated with Mojang or Microsoft.</div>
+  <div><a href="blocks.html">Block list</a><br><a href="./#download">Full downloads</a></div>
+  <div><a href="https://github.com/Jiyath5516F/The-Photo-Realistic-Project">Source on GitHub</a></div>
+</div></footer>
+<script src="zip.js"></script>
+<script>
+let C, SIZE = new Map(), def = '1K'; const sel = new Map(); let busy = false;
+const B = id => C.blocks.find(b => b.id === id);
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const thumbOf = b => { const t = b.tex.find(x => x.split('/').pop().startsWith(b.id.split('/').pop())) || b.tex.find(x => !x.includes('planks')) || b.tex[0]; return 'thumbs/' + t.replace(/\//g, '__') + '.jpg'; };
+function plan() {                                   // which files, at which resolution
+  const gr = new Map();
+  for (const [id, r] of sel) { const res = r || def; for (const g of B(id).g) { const cur = gr.get(g); if (!cur || RES.indexOf(res) < RES.indexOf(cur)) gr.set(g, res); } }
+  const files = [], seen = new Set(); let tex = 0;
+  for (const [g, r] of gr) for (const f of C.groups[g]) {
+    if (seen.has(f)) continue; seen.add(f); const p = `java/${r}/${f}`;
+    if (SIZE.has(p)) { files.push({ path: p, name: f, size: SIZE.get(p) }); if (f.endsWith('.png') && !/_[ns]\.png$/.test(f)) tex++; }
+  }
+  const top = [...gr.values(), def].sort((a, b) => RES.indexOf(a) - RES.indexOf(b))[0];
+  const icon = `java/${top}/pack.png`; if (SIZE.has(icon)) files.unshift({ path: icon, name: 'pack.png', size: SIZE.get(icon) });
+  return { files, tex, top };
+}
+function save() {
+  const h = 'r=' + def + (sel.size ? '&b=' + [...sel].map(([id, r]) => id + (r ? ':' + r : '')).join(',') : '');
+  history.replaceState(null, '', '#' + h);
+}
+function renderTray() {
+  document.querySelectorAll('#res button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === def));
+  const ul = document.getElementById('sel'); document.getElementById('selcount').textContent = sel.size ? `(${sel.size})` : '';
+  ul.innerHTML = sel.size ? [...sel].map(([id, r]) => `<li><span>${esc(B(id).name)}</span><select data-id="${id}" aria-label="Resolution for ${esc(B(id).name)}"><option value="">Pack (${def})</option>${RES.map(x => `<option ${x === r ? 'selected' : ''}>${x}</option>`).join('')}</select><button class="x" data-x="${id}" aria-label="Remove ${esc(B(id).name)}">×</button></li>`).join('')
+    : '<li class="empty" style="display:block">Nothing selected yet. Tick blocks on the left.</li>';
+  ul.querySelectorAll('select').forEach(s => s.onchange = () => { sel.set(s.dataset.id, s.value); update(); });
+  ul.querySelectorAll('.x').forEach(x => x.onclick = () => { sel.delete(x.dataset.x); const c = document.querySelector(`input[value="${x.dataset.x}"]`); if (c) c.checked = false; update(); });
+  const p = plan(), size = p.files.reduce((s, f) => s + f.size, 0);
+  document.getElementById('sum').innerHTML = `<span>Blocks</span><b>${sel.size}</b><span>Textures</span><b>${p.tex}</b><span>Files</span><b>${p.files.length}</b><span>Download size</span><b>${fmt(size)}</b>`;
+  document.getElementById('build').disabled = busy || !sel.size;
+  const mb = document.getElementById('mbar'); mb.hidden = !sel.size; document.getElementById('mbar-t').textContent = `${sel.size} block${sel.size === 1 ? '' : 's'} · ${fmt(size)}`;
+}
+function update() { renderTray(); save(); }
+function renderPicks() {
+  const q = document.getElementById('q').value.trim().toLowerCase(), cat = document.getElementById('cat').value;
+  const list = C.blocks.filter(b => b.done && (!cat || b.cat === cat) && (!q || b.name.toLowerCase().includes(q) || b.id.includes(q.replace(/ /g, '_'))));
+  document.getElementById('picks').innerHTML = list.map(b => `<label class="pick"><input type="checkbox" value="${b.id}" ${sel.has(b.id) ? 'checked' : ''}><img src="${thumbOf(b)}" alt="" loading="lazy" width="44" height="44"><span class="nm">${esc(b.name)}<small>${b.cat}</small></span></label>`).join('') || '<p class="empty">No finished blocks match.</p>';
+  document.querySelectorAll('#picks input').forEach(c => c.onchange = () => { c.checked ? sel.set(c.value, '') : sel.delete(c.value); update(); });
+  document.getElementById('count').textContent = `${list.length} shown`; return list;
+}
+async function build() {
+  const p = plan(); if (!p.files.length || busy) return;
+  const name = (document.getElementById('pname').value.trim() || 'My Photo Realistic pack');
+  const file = name.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_') + '.zip';
+  const pg = document.getElementById('pg'), pb = document.getElementById('pb'), st = document.getElementById('st');
+  busy = true; renderTray(); pg.hidden = false; st.className = 'status'; pb.style.width = '0';
+  try {
+    const meta = await packMeta(p.top, `${name} - The Photo Realistic Project, ${sel.size} blocks`);
+    const size = await buildZip(p.files, file, meta, (d, t, i, c) => { pb.style.width = (100 * d / t).toFixed(1) + '%'; st.textContent = `${fmt(d)} of ${fmt(t)} · file ${i} of ${c}`; });
+    if (size == null) { pg.hidden = true; } else { st.className = 'status ok'; st.textContent = `Saved ${file} (${fmt(size)}, ${p.files.length + 1} files).`; document.body.dataset.done = '1'; }
+  } catch (e) { st.className = 'status err'; st.textContent = e.message + ' Try again.'; document.body.dataset.error = e.message; }
+  finally { busy = false; renderTray(); }
+}
+(async () => {
+  try {
+    const [c, tree] = await Promise.all([fetch('catalog.json', { cache: 'no-cache' }).then(r => r.json()), loadTree()]);
+    C = c; C.blocks.sort((a, b) => a.name.localeCompare(b.name)); for (const t of tree) SIZE.set(t.path, t.size);
+  } catch (e) { document.getElementById('picks').innerHTML = `<p class="empty">${esc(e.message)}</p>`; return; }
+  document.getElementById('res').innerHTML = RES.map(r => `<button data-r="${r}" aria-pressed="false">${r}</button>`).join('');
+  document.querySelectorAll('#res button').forEach(b => b.onclick = () => { def = b.dataset.r; update(); });
+  const cats = [...new Set(C.blocks.filter(b => b.done).map(b => b.cat))].sort(); document.getElementById('cat').insertAdjacentHTML('beforeend', cats.map(c => `<option>${c}</option>`).join(''));
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (RES.includes(h.get('r'))) def = h.get('r');
+  for (const it of (h.get('b') || '').split(',').filter(Boolean)) { const [id, r] = it.split(':'); const b = B(id); if (b && b.done) sel.set(id, RES.includes(r) ? r : ''); }
+  document.getElementById('q').oninput = renderPicks; document.getElementById('cat').onchange = renderPicks;
+  document.getElementById('all').onclick = () => { for (const b of renderPicks()) sel.set(b.id, sel.get(b.id) || ''); renderPicks(); update(); };
+  document.getElementById('none').onclick = () => { sel.clear(); renderPicks(); update(); };
+  document.getElementById('build').onclick = build;
+  renderPicks(); renderTray(); document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>
