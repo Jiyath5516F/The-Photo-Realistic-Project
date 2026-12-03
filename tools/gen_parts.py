@@ -52,10 +52,10 @@ for f in files:                         # 1.21.4+ item definitions: keep them wi
 comps = {}
 for node in list(parent): comps.setdefault(find(node), []).append(node)
 
-CATS = [('Wood, crafting & storage', ('planks', '_log', 'leaves', 'crafting_table', 'bookshelf', 'ladder', 'door', 'trapdoor', 'entity/chest', 'hay_block', 'mangrove')),
-        ('Ground & plants', ('grass', 'dirt', 'podzol', 'mud', 'sand', 'gravel', 'clay', 'snow', 'farmland', 'moss_block', 'carrot', 'wildflowers', 'lily_pad', 'vine', 'orchid', 'sugar_cane', 'mushroom', 'frogspawn', 'melon')),
-        ('Ores & metals', ('_ore', 'raw_', 'iron_block', 'gold_block', 'copper_block', 'diamond_block', 'emerald_block', 'lapis_block', 'redstone_block', 'coal_block')),
-        ('Stone & building', ('stone', 'cobble', 'andesite', 'diorite', 'granite', 'deepslate', 'brick', 'obsidian', 'tuff', 'terracotta', 'glass', 'wool', 'clay', 'concrete', 'calcite', 'dripstone', 'basalt', 'blackstone')),
+CATS = [('Wood, crafting & storage', ('planks', '_log', 'leaves', 'crafting_table', 'bookshelf', 'ladder', 'door', 'trapdoor', 'entity/chest', 'hay_block', 'mangrove', 'crimson_stem', 'warped_stem', 'bamboo')),
+        ('Ground & plants', ('grass', 'dirt', 'podzol', 'mud', 'sand', 'gravel', 'clay', 'snow', 'farmland', 'moss_block', 'carrot', 'wildflowers', 'lily_pad', 'vine', 'orchid', 'sugar_cane', 'mushroom', 'frogspawn', 'melon', 'nylium', 'mycelium', 'moss', 'wart_block', 'kelp', 'sculk', 'mushroom_block', 'mushroom_stem')),
+        ('Ores & metals', ('_ore', 'raw_', 'iron_block', 'gold_block', 'copper_block', 'diamond_block', 'emerald_block', 'lapis_block', 'redstone_block', 'coal_block', 'netherite', 'ancient_debris', 'lodestone')),
+        ('Stone & building', ('stone', 'cobble', 'andesite', 'diorite', 'granite', 'deepslate', 'brick', 'obsidian', 'tuff', 'terracotta', 'glass', 'wool', 'clay', 'concrete', 'calcite', 'dripstone', 'basalt', 'blackstone', 'prismarine', 'purpur', 'quartz', 'cinnabar', 'sulfur', 'resin', 'end_stone')),
         ('Lights, furnace & mobs', ('torch', 'lantern', 'furnace', 'entity/'))]
 def category(names):
     for i, (_, keys) in enumerate(CATS):

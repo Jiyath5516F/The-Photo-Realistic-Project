@@ -61,6 +61,12 @@ Every Java resolution comes from the same 4096 build. Each smaller size is filte
 - **Birch and cherry sets:** planks, log (white birch bark with black marks; dark cherry bark with pale lenticels), log top, stripped log and top, leaves (cherry leaves are pink blossom)
 - **Colours:** all 16 concrete colours (smooth cast concrete with small air holes) and all 16 terracotta colours
 - **Stones and more:** calcite, dripstone block, smooth basalt, blackstone (and top), honeycomb block (wax cells, some full of honey, some capped), melon (side and top)
+- **Concrete powder:** all 16 colours (fine dry powder with caked lumps and loose grains)
+- **Nether woods and fungus:** crimson and warped stems (fibrous, with coloured veins), stem tops, stripped stems and tops, planks; crimson and warped nylium (top and side); nether wart and warped wart blocks; red nether bricks, cracked nether bricks
+- **Ocean, End and quartz:** prismarine, prismarine bricks, dark prismarine, sea lantern (glowing crystal core); purpur block, purpur pillar (side and top), end stone bricks; quartz bricks, quartz pillar (side and top)
+- **Stone and metal:** polished basalt (side and top), polished blackstone, polished blackstone bricks (and cracked), gilded blackstone (real gold), polished tuff, lodestone (magnetite with iron filings), cinnabar, polished cinnabar, cinnabar bricks, sulfur, polished sulfur, potent sulfur, resin block and resin bricks, ancient debris (side and top), netherite block
+- **Pale oak, poplar and bamboo sets:** pale oak log, log top, stripped log and top, planks, leaves; poplar log, log top, planks and autumn leaves (orange, red, yellow); bamboo block, stripped bamboo block (side and top), bamboo planks, bamboo mosaic
+- **Fungi, slime and more:** red and brown mushroom blocks, mushroom stem and inside, mycelium (top and side), snowy grass side, pale moss block, powder snow, slime block and honey block (translucent), dried kelp block (tied with twine), sculk
 - **Plants (3D models):** short grass and tall grass made from real photographed blades, carrot crop in 4 growth stages with fuller multi-plane models, carrot item, wildflowers
 - **Mobs:**
   - Zombie: rotting skin with real leather-scan pores, torn denim shirt and trousers, sunken cloudy eyes
