@@ -571,6 +571,28 @@
     "AO"
    ],
    "use": "bone block top"
+  },
+  {
+   "id": "cherry_veneer",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "stripped cherry log"
+  },
+  {
+   "id": "concrete_floor_worn_001",
+   "res": "4k",
+   "maps": [
+    "Diffuse",
+    "Rough",
+    "Displacement",
+    "AO"
+   ],
+   "use": "16 concrete colours"
   }
  ],
  "models": [

@@ -1,0 +1,232 @@
+{
+"white_concrete": [
+0.812,
+0.836,
+0.84
+],
+"white_terracotta": [
+0.822,
+0.698,
+0.633
+],
+"orange_concrete": [
+0.88,
+0.381,
+0.002
+],
+"orange_terracotta": [
+0.634,
+0.329,
+0.148
+],
+"magenta_concrete": [
+0.664,
+0.19,
+0.624
+],
+"magenta_terracotta": [
+0.587,
+0.345,
+0.426
+],
+"light_blue_concrete": [
+0.14,
+0.537,
+0.78
+],
+"light_blue_terracotta": [
+0.445,
+0.426,
+0.541
+],
+"yellow_concrete": [
+0.945,
+0.688,
+0.084
+],
+"yellow_terracotta": [
+0.73,
+0.522,
+0.139
+],
+"lime_concrete": [
+0.369,
+0.662,
+0.096
+],
+"lime_terracotta": [
+0.406,
+0.461,
+0.207
+],
+"pink_concrete": [
+0.837,
+0.396,
+0.56
+],
+"pink_terracotta": [
+0.635,
+0.307,
+0.309
+],
+"gray_concrete": [
+0.214,
+0.226,
+0.242
+],
+"gray_terracotta": [
+0.227,
+0.166,
+0.139
+],
+"light_gray_concrete": [
+0.49,
+0.49,
+0.451
+],
+"light_gray_terracotta": [
+0.53,
+0.419,
+0.382
+],
+"cyan_concrete": [
+0.084,
+0.468,
+0.534
+],
+"cyan_terracotta": [
+0.34,
+0.357,
+0.357
+],
+"purple_concrete": [
+0.394,
+0.124,
+0.613
+],
+"purple_terracotta": [
+0.464,
+0.276,
+0.338
+],
+"blue_concrete": [
+0.175,
+0.183,
+0.562
+],
+"blue_terracotta": [
+0.291,
+0.234,
+0.357
+],
+"brown_concrete": [
+0.378,
+0.234,
+0.124
+],
+"brown_terracotta": [
+0.303,
+0.201,
+0.14
+],
+"green_concrete": [
+0.288,
+0.358,
+0.143
+],
+"green_terracotta": [
+0.298,
+0.327,
+0.166
+],
+"red_concrete": [
+0.558,
+0.129,
+0.129
+],
+"red_terracotta": [
+0.561,
+0.239,
+0.184
+],
+"black_concrete": [
+0.033,
+0.041,
+0.06
+],
+"black_terracotta": [
+0.146,
+0.09,
+0.064
+],
+"birch_planks": [
+0.755,
+0.687,
+0.475
+],
+"cherry_planks": [
+0.888,
+0.701,
+0.677
+],
+"stripped_birch_log": [
+0.773,
+0.69,
+0.464
+],
+"stripped_cherry_log": [
+0.843,
+0.569,
+0.584
+],
+"birch_log": [
+0.849,
+0.843,
+0.825
+],
+"cherry_log": [
+0.215,
+0.129,
+0.174
+],
+"calcite": [
+0.876,
+0.88,
+0.865
+],
+"dripstone_block": [
+0.527,
+0.422,
+0.363
+],
+"smooth_basalt": [
+0.285,
+0.284,
+0.307
+],
+"blackstone": [
+0.166,
+0.139,
+0.16
+],
+"honeycomb_block": [
+0.899,
+0.582,
+0.116
+],
+"melon_side": [
+0.448,
+0.573,
+0.119
+],
+"cherry_leaves": [
+0.759,
+0.572,
+0.642
+],
+"birch_leaves": [
+0.288,
+0.285,
+0.287
+]
+}

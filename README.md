@@ -58,6 +58,9 @@ Every Java resolution comes from the same 4096 build. Each smaller size is filte
 - **Nether:** netherrack, nether bricks, magma (glowing cracks), glowstone, quartz block, soul sand, basalt, crying obsidian (glowing tears), shroomlight
 - **Ice and crystals:** ice (translucent), packed ice, blue ice, amethyst block, budding amethyst
 - **More:** pumpkin, carved pumpkin, jack o'lantern (glowing face), bone block, sponge and wet sponge, end stone, TNT, redstone lamp (off and on)
+- **Birch and cherry sets:** planks, log (white birch bark with black marks; dark cherry bark with pale lenticels), log top, stripped log and top, leaves (cherry leaves are pink blossom)
+- **Colours:** all 16 concrete colours (smooth cast concrete with small air holes) and all 16 terracotta colours
+- **Stones and more:** calcite, dripstone block, smooth basalt, blackstone (and top), honeycomb block (wax cells, some full of honey, some capped), melon (side and top)
 - **Plants (3D models):** short grass and tall grass made from real photographed blades, carrot crop in 4 growth stages with fuller multi-plane models, carrot item, wildflowers
 - **Mobs:**
   - Zombie: rotting skin with real leather-scan pores, torn denim shirt and trousers, sunken cloudy eyes

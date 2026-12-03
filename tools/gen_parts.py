@@ -53,9 +53,9 @@ comps = {}
 for node in list(parent): comps.setdefault(find(node), []).append(node)
 
 CATS = [('Wood, crafting & storage', ('planks', '_log', 'leaves', 'crafting_table', 'bookshelf', 'ladder', 'door', 'trapdoor', 'entity/chest', 'hay_block', 'mangrove')),
-        ('Ground & plants', ('grass', 'dirt', 'podzol', 'mud', 'sand', 'gravel', 'clay', 'snow', 'farmland', 'moss_block', 'carrot', 'wildflowers', 'lily_pad', 'vine', 'orchid', 'sugar_cane', 'mushroom', 'frogspawn')),
+        ('Ground & plants', ('grass', 'dirt', 'podzol', 'mud', 'sand', 'gravel', 'clay', 'snow', 'farmland', 'moss_block', 'carrot', 'wildflowers', 'lily_pad', 'vine', 'orchid', 'sugar_cane', 'mushroom', 'frogspawn', 'melon')),
         ('Ores & metals', ('_ore', 'raw_', 'iron_block', 'gold_block', 'copper_block', 'diamond_block', 'emerald_block', 'lapis_block', 'redstone_block', 'coal_block')),
-        ('Stone & building', ('stone', 'cobble', 'andesite', 'diorite', 'granite', 'deepslate', 'brick', 'obsidian', 'tuff', 'terracotta', 'glass', 'wool', 'clay')),
+        ('Stone & building', ('stone', 'cobble', 'andesite', 'diorite', 'granite', 'deepslate', 'brick', 'obsidian', 'tuff', 'terracotta', 'glass', 'wool', 'clay', 'concrete', 'calcite', 'dripstone', 'basalt', 'blackstone')),
         ('Lights, furnace & mobs', ('torch', 'lantern', 'furnace', 'entity/'))]
 def category(names):
     for i, (_, keys) in enumerate(CATS):
@@ -73,7 +73,8 @@ for g in groups:
     if g['textures'] > MAX: raise SystemExit(f"group starting {g['first']} has {g['textures']} textures > {MAX}")
     if cur is None or cur['textures'] + g['textures'] > MAX: cur = dict(textures=0, files=[], cats=[]); parts.append(cur)
     cur['textures'] += g['textures']; cur['files'] += g['files']
-    if CATS[min(g['cat'], len(CATS) - 1)][0] not in cur['cats']: cur['cats'].append(CATS[min(g['cat'], len(CATS) - 1)][0] if g['cat'] < len(CATS) else 'Other')
+    cn = CATS[g['cat']][0] if g['cat'] < len(CATS) else 'Other'
+    if cn not in cur['cats']: cur['cats'].append(cn)
 covered = sorted(f for p in parts for f in p['files'])
 missing = [f for f in files if f.startswith('assets/minecraft/textures/') and f not in covered]
 assert not missing, missing[:5]
