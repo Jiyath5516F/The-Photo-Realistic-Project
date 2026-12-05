@@ -53,10 +53,11 @@ comps = {}
 for node in list(parent): comps.setdefault(find(node), []).append(node)
 
 CATS = [('Wood, crafting & storage', ('planks', '_log', 'leaves', 'crafting_table', 'bookshelf', 'ladder', 'door', 'trapdoor', 'entity/chest', 'hay_block', 'mangrove', 'crimson_stem', 'warped_stem', 'bamboo')),
-        ('Ground & plants', ('grass', 'dirt', 'podzol', 'mud', 'sand', 'gravel', 'clay', 'snow', 'farmland', 'moss_block', 'carrot', 'wildflowers', 'lily_pad', 'vine', 'orchid', 'sugar_cane', 'mushroom', 'frogspawn', 'melon', 'nylium', 'mycelium', 'moss', 'wart_block', 'kelp', 'sculk', 'mushroom_block', 'mushroom_stem')),
+        ('Ground & plants', ('grass', 'dirt', 'podzol', 'mud', 'sand', 'gravel', 'clay', 'snow', 'farmland', 'moss_block', 'carrot', 'wildflowers', 'lily_pad', 'vine', 'orchid', 'sugar_cane', 'mushroom', 'frogspawn', 'melon', 'nylium', 'mycelium', 'moss', 'wart_block', 'kelp', 'sculk', 'mushroom_block', 'mushroom_stem', 'coral', 'cactus', 'soul_soil')),
         ('Ores & metals', ('_ore', 'raw_', 'iron_block', 'gold_block', 'copper_block', 'diamond_block', 'emerald_block', 'lapis_block', 'redstone_block', 'coal_block', 'netherite', 'ancient_debris', 'lodestone')),
-        ('Stone & building', ('stone', 'cobble', 'andesite', 'diorite', 'granite', 'deepslate', 'brick', 'obsidian', 'tuff', 'terracotta', 'glass', 'wool', 'clay', 'concrete', 'calcite', 'dripstone', 'basalt', 'blackstone', 'prismarine', 'purpur', 'quartz', 'cinnabar', 'sulfur', 'resin', 'end_stone')),
-        ('Lights, furnace & mobs', ('torch', 'lantern', 'furnace', 'entity/'))]
+        ('Stone & building', ('stone', 'cobble', 'andesite', 'diorite', 'granite', 'deepslate', 'brick', 'obsidian', 'tuff', 'terracotta', 'glass', 'wool', 'clay', 'concrete', 'calcite', 'dripstone', 'basalt', 'blackstone', 'prismarine', 'purpur', 'quartz', 'cinnabar', 'sulfur', 'resin', 'end_stone', 'bedrock')),
+        ('Machines & workstations', ('piston', 'observer', 'dispenser', 'dropper', 'smoker', 'blast_furnace', 'cauldron', 'smithing', 'fletching', 'cartography', 'loom', 'barrel', 'composter', 'beehive', 'bee_nest', 'note_block', 'jukebox', 'target', 'spawner', 'heavy_core')),
+        ('Lights, furnace & mobs', ('torch', 'lantern', 'furnace', 'froglight', 'entity/'))]
 def category(names):
     for i, (_, keys) in enumerate(CATS):
         if any(any(k in n for k in keys) for n in names): return i

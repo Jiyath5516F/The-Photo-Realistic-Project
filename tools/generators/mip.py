@@ -3,7 +3,7 @@ import os, sys, glob, numpy as np
 from PIL import Image
 from concurrent.futures import ProcessPoolExecutor
 ROOT = sys.argv[1]
-TRANSLUCENT = {'ice', 'slime_block', 'honey_block_top', 'honey_block_side', 'honey_block_bottom'}
+TRANSLUCENT = {'ice', 'slime_block', 'honey_block_top', 'honey_block_side', 'honey_block_bottom', 'tinted_glass', 'frosted_ice_0', 'frosted_ice_1', 'frosted_ice_2', 'frosted_ice_3'}
 def s2l(x): return np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
 def l2s(x): x = np.clip(x, 0, 1); return np.where(x <= 0.0031308, 12.92 * x, 1.055 * x ** (1 / 2.4) - 0.055)
 b = lambda x: (x[0::2, 0::2] + x[1::2, 0::2] + x[0::2, 1::2] + x[1::2, 1::2]) * 0.25

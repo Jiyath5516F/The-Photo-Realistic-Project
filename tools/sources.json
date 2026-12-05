@@ -630,5 +630,6 @@
    "use": "lily pad leaf surface, propagule and sugar cane stalks"
   }
  ],
- "_note_batch5": "batch5.py also reads copper_block and obsidian from java/4K (put them in sources/repo4k/)."
+ "_note_batch5": "batch5.py also reads copper_block and obsidian from java/4K (put them in sources/repo4k/).",
+ "_note_batch8": "batch8.py also reads this pack's own 4K textures as bases (furnace, cobblestone, smooth stone, planks, logs, hay, deepslate, netherrack): put them in sources/repo4k/ (fetch8.py downloads them)."
 }
